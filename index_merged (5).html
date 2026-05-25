@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Drying System - SMK N2 Yogyakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <script>tailwind.config = { darkMode: 'class' }</script>
+    <style>
+        :root {
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --amber: #f59e0b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+        /* ── Hero gradient ── */
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1d4ed8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(59,130,246,0.25) 0%, transparent 70%);
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* ── Floating blobs ── */
+        .blob {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18;
+            animation: blobFloat 8s ease-in-out infinite;
+        }
+        .blob-1 { width: 400px; height: 400px; background: #60a5fa; top: -100px; right: -80px; animation-delay: 0s; }
+        .blob-2 { width: 300px; height: 300px; background: #a78bfa; bottom: -80px; left: -60px; animation-delay: 3s; }
+        @keyframes blobFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        /* ── Stagger reveal ── */
+        .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* ── Hero text animation ── */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .hero-tag    { animation: slideUp 0.6s ease 0.2s both; }
+        .hero-title  { animation: slideUp 0.7s ease 0.4s both; }
+        .hero-sub    { animation: slideUp 0.7s ease 0.6s both; }
+        .hero-btns   { animation: slideUp 0.7s ease 0.8s both; }
+        .hero-card   { animation: slideUp 0.8s ease 1.0s both; }
+
+        /* ── Pulse ring ── */
+        @keyframes pulseRing {
+            0%   { transform: scale(0.9); opacity: 0.7; }
+            70%  { transform: scale(1.3); opacity: 0; }
+            100% { transform: scale(0.9); opacity: 0; }
+        }
+        .pulse-ring {
+            position: absolute; inset: -8px; border-radius: 50%;
+            border: 2px solid #22c55e;
+            animation: pulseRing 2s ease-out infinite;
+        }
+
+        /* ── Counter ── */
+        .counter-num { font-family: 'Space Grotesk', sans-serif; }
+
+        /* ── Roof animation ── */
+        .roof-panel {
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: top center;
+        }
+        .roof-open   .roof-panel { transform: rotateX(-85deg); }
+        .roof-closed .roof-panel { transform: rotateX(0deg); }
+
+        .roof-visual {
+            perspective: 400px;
+        }
+        @keyframes roofSlideOpen {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-60%); }
+        }
+        @keyframes roofSlideClose {
+            from { transform: translateY(-60%); }
+            to   { transform: translateY(0); }
+        }
+        .roof-slide {
+            transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+        }
+        .roof-is-open  .roof-slide { transform: translateY(-62%); }
+        .roof-is-close .roof-slide { transform: translateY(0); }
+
+        /* ── Status badge pulse ── */
+        @keyframes dot-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .dot-live { animation: dot-pulse 1.5s ease-in-out infinite; }
+
+        /* ── Card hover ── */
+        .feat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feat-card:hover { transform: translateY(-6px); }
+
+        /* ── Glassmorphism navbar ── */
+        .glass-nav {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .dark .glass-nav {
+            background: rgba(15,23,42,0.85);
+        }
+
+        /* ── Mobile menu ── */
+        #mobileMenu {
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mobileMenu.open {
+            transform: translateX(0);
+        }
+
+        /* ── Gradient text ── */
+        .grad-text {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── Theme transition ── */
+        .t { transition: background-color 0.4s, color 0.4s, border-color 0.4s; }
+
+        /* ── Sensor card glow ── */
+        .sensor-card { transition: box-shadow 0.3s, transform 0.3s; }
+        .sensor-card:hover { transform: scale(1.04); }
+        .sensor-hujan:hover  { box-shadow: 0 0 24px rgba(59,130,246,0.35); }
+        .sensor-ldr:hover    { box-shadow: 0 0 24px rgba(245,158,11,0.35); }
+        .sensor-lembab:hover { box-shadow: 0 0 24px rgba(16,185,129,0.35); }
+
+        /* ── Timeline ── */
+        .timeline-dot {
+            width: 12px; height: 12px; border-radius: 50%;
+            flex-shrink: 0; margin-top: 4px;
+        }
+
+        /* ── Scroll progress bar ── */
+        #progressBar {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            z-index: 9999; width: 0%; transition: width 0.1s linear;
+        }
+
+        /* ── Tooltip ── */
+        .has-tooltip { position: relative; }
+        .has-tooltip .tooltip {
+            display: none; position: absolute; bottom: 120%; left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b; color: #fff;
+            font-size: 11px; padding: 4px 10px; border-radius: 6px;
+            white-space: nowrap; pointer-events: none;
+        }
+        .has-tooltip:hover .tooltip { display: block; }
+    </style>
+</head>
+<body class="bg-white text-slate-800 t" id="bodyTag">
+
+<!-- Scroll progress bar -->
+<div id="progressBar"></div>
+
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-sm border-b border-slate-200 dark:border-slate-800 t">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
+                <i class="fas fa-tshirt text-white text-sm"></i>
+            </div>
+            <div>
+                <p class="font-bold text-sm leading-tight dark:text-white">SmartJemuran</p>
+                <p class="text-[10px] text-slate-400">SMK N2 Yogyakarta</p>
+            </div>
+        </div>
+
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center gap-6 text-sm font-semibold">
+            <a href="#beranda" class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Beranda</a>
+            <a href="#fitur" class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Fitur</a>
+            <a href="#cara-kerja" class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Cara Kerja</a>
+            <a href="#riwayat" class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">Riwayat</a>
+
+            <button onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-yellow-400 transition-all hover:scale-105 active:scale-95" aria-label="Toggle tema">
+                <i id="themeIcon" class="fas fa-moon text-sm"></i>
+            </button>
+
+            <a href="#dashboard" class="bg-blue-600 text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/20 active:scale-95">
+                <i class="fas fa-satellite-dish mr-2"></i>Monitoring
+            </a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <div class="md:hidden flex items-center gap-2">
+            <button onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-yellow-400">
+                <i id="themeIconMobile" class="fas fa-moon text-sm"></i>
+            </button>
+            <button onclick="toggleMobileMenu()" class="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-white" aria-label="Menu">
+                <i id="hamburgerIcon" class="fas fa-bars text-sm"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile menu drawer -->
+<div id="mobileMenu" class="fixed top-0 right-0 h-full w-72 bg-white dark:bg-slate-900 z-50 shadow-2xl border-l border-slate-200 dark:border-slate-800 p-6 flex flex-col gap-6 t">
+    <div class="flex justify-between items-center">
+        <p class="font-bold dark:text-white">Menu</p>
+        <button onclick="toggleMobileMenu()" class="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-white">
+            <i class="fas fa-times text-sm"></i>
+        </button>
+    </div>
+    <div class="flex flex-col gap-2">
+        <a href="#beranda" onclick="toggleMobileMenu()" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium t">🏠 Beranda</a>
+        <a href="#fitur" onclick="toggleMobileMenu()" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium t">✨ Fitur</a>
+        <a href="#cara-kerja" onclick="toggleMobileMenu()" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium t">⚙️ Cara Kerja</a>
+        <a href="#riwayat" onclick="toggleMobileMenu()" class="px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium t">🕐 Riwayat</a>
+        <a href="#dashboard" onclick="toggleMobileMenu()" class="mt-4 px-4 py-3 rounded-xl bg-blue-600 text-white font-bold text-center">📡 Monitoring</a>
+    </div>
+</div>
+<div id="mobileOverlay" onclick="toggleMobileMenu()" class="hidden fixed inset-0 bg-black/40 z-40 backdrop-blur-sm"></div>
+
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section id="beranda" class="hero-bg text-white pt-32 pb-24 px-4 relative">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="max-w-5xl mx-auto relative z-10 flex flex-col lg:flex-row items-center gap-16">
+        <!-- Left -->
+        <div class="flex-1">
+            <span class="hero-tag inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border border-white/20">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 dot-live"></span>
+                IoT Project · SMK N2 Yogyakarta
+            </span>
+
+            <h1 class="hero-title text-5xl md:text-6xl font-extrabold mt-6 leading-[1.1] tracking-tight">
+                Jemur Baju<br>
+                <span class="grad-text">Tanpa Was-was!</span>
+            </h1>
+
+            <p class="hero-sub text-blue-100 mt-5 text-lg font-light max-w-md leading-relaxed">
+                Sistem jemuran otomatis berbasis sensor IoT yang melindungi pakaian Anda dari cuaca tak menentu — secara real-time.
+            </p>
+
+            <div class="hero-btns flex flex-wrap gap-4 mt-8">
+                <a href="#dashboard" class="bg-white text-blue-700 font-bold px-7 py-3.5 rounded-full shadow-xl hover:shadow-blue-500/30 transition-all hover:-translate-y-0.5 active:scale-95">
+                    <i class="fas fa-satellite-dish mr-2"></i>Coba Monitoring
+                </a>
+                <a href="#cara-kerja" class="border border-white/30 text-white font-semibold px-7 py-3.5 rounded-full hover:bg-white/10 transition-all active:scale-95">
+                    Cara Kerja <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                </a>
+            </div>
+
+            <!-- Stats bar -->
+            <div class="hero-card mt-12 flex gap-8 flex-wrap">
+                <div>
+                    <p class="counter-num text-3xl font-bold" data-target="3">0</p>
+                    <p class="text-blue-200 text-xs mt-1">Sensor Aktif</p>
+                </div>
+                <div class="w-px bg-white/20"></div>
+                <div>
+                    <p class="counter-num text-3xl font-bold" data-target="100">0<span class="text-lg">%</span></p>
+                    <p class="text-blue-200 text-xs mt-1">Akurasi Deteksi</p>
+                </div>
+                <div class="w-px bg-white/20"></div>
+                <div>
+                    <p class="counter-num text-3xl font-bold" data-target="24">0<span class="text-lg">h</span></p>
+                    <p class="text-blue-200 text-xs mt-1">Monitoring Nonstop</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right — Animated clothesline card -->
+        <div class="hero-card flex-shrink-0 w-full lg:w-80">
+            <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-5 shadow-2xl">
+                <!-- Header -->
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 dot-live"></span>
+                        <span class="text-xs font-bold text-white/80">Live Status</span>
+                    </div>
+                    <span class="text-[10px] bg-white/10 px-2 py-1 rounded-full text-white/60 font-mono">ESP32</span>
+                </div>
+
+                <!-- SVG Scene -->
+                <div class="rounded-2xl overflow-hidden bg-gradient-to-b from-[#1a3a6e] to-[#2a52a0]" style="height:200px">
+                    <svg id="sceneSVG" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                        <defs>
+                            <!-- Sky gradient day -->
+                            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1e3a8a"/>
+                                <stop offset="100%" stop-color="#3b6fd4"/>
+                            </linearGradient>
+                            <!-- Ground gradient -->
+                            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#3b5e2a"/>
+                                <stop offset="100%" stop-color="#2d4820"/>
+                            </linearGradient>
+                            <!-- Shirt gradient red -->
+                            <linearGradient id="shirtRed" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#f87171"/>
+                                <stop offset="100%" stop-color="#dc2626"/>
+                            </linearGradient>
+                            <!-- Shirt gradient blue -->
+                            <linearGradient id="shirtBlue" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#60a5fa"/>
+                                <stop offset="100%" stop-color="#2563eb"/>
+                            </linearGradient>
+                            <!-- Pants gradient -->
+                            <linearGradient id="pantsYellow" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fde68a"/>
+                                <stop offset="100%" stop-color="#f59e0b"/>
+                            </linearGradient>
+                            <!-- Roof gradient -->
+                            <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#475569"/>
+                                <stop offset="100%" stop-color="#334155"/>
+                            </linearGradient>
+                            <!-- Clip path for clothes (so they hide under roof) -->
+                            <clipPath id="sceneClip">
+                                <rect x="0" y="0" width="280" height="200"/>
+                            </clipPath>
+                        </defs>
+
+                        <!-- Sky bg -->
+                        <rect width="280" height="200" fill="url(#skyGrad)"/>
+
+                        <!-- Stars (tiny dots) -->
+                        <circle cx="20" cy="15" r="1" fill="white" opacity="0.4"/>
+                        <circle cx="60" cy="8" r="1" fill="white" opacity="0.3"/>
+                        <circle cx="250" cy="12" r="1" fill="white" opacity="0.4"/>
+                        <circle cx="220" cy="25" r="1" fill="white" opacity="0.3"/>
+
+                        <!-- Ground -->
+                        <rect x="0" y="170" width="280" height="30" fill="url(#groundGrad)" rx="0"/>
+                        <!-- Grass tufts -->
+                        <path d="M10 170 Q12 165 14 170" stroke="#4ade80" stroke-width="1.5" fill="none" opacity="0.7"/>
+                        <path d="M30 170 Q32 163 34 170" stroke="#4ade80" stroke-width="1.5" fill="none" opacity="0.6"/>
+                        <path d="M250 170 Q252 165 254 170" stroke="#4ade80" stroke-width="1.5" fill="none" opacity="0.7"/>
+                        <path d="M265 170 Q267 163 269 170" stroke="#4ade80" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+                        <!-- ── POSTS (tiang jemuran) ── -->
+                        <rect x="45" y="95" width="6" height="75" fill="#94a3b8" rx="3"/>
+                        <rect x="229" y="95" width="6" height="75" fill="#94a3b8" rx="3"/>
+                        <!-- Post caps -->
+                        <rect x="41" y="92" width="14" height="5" fill="#cbd5e1" rx="2"/>
+                        <rect x="225" y="92" width="14" height="5" fill="#cbd5e1" rx="2"/>
+
+                        <!-- ── ROPE (tali jemuran) ── -->
+                        <path d="M51 97 Q140 108 231 97" stroke="#e2e8f0" stroke-width="1.5" fill="none" opacity="0.9"/>
+
+                        <!-- ── CLOTHES group (swing animation) ── -->
+                        <g id="clothesGroup">
+                            <!-- Hanger 1 (baju merah) -->
+                            <g id="cloth1" transform="translate(90, 97)">
+                                <!-- hanger wire -->
+                                <path d="M0 0 L-10 8 L10 8" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+                                <!-- body baju -->
+                                <rect x="-14" y="8" width="28" height="26" fill="url(#shirtRed)" rx="3"/>
+                                <!-- lengan -->
+                                <rect x="-22" y="10" width="10" height="15" fill="url(#shirtRed)" rx="3"/>
+                                <rect x="12" y="10" width="10" height="15" fill="url(#shirtRed)" rx="3"/>
+                                <!-- kerah -->
+                                <path d="M-5 8 Q0 14 5 8" fill="#fca5a5" opacity="0.6"/>
+                                <!-- saku kecil -->
+                                <rect x="-4" y="16" width="8" height="6" fill="#b91c1c" opacity="0.4" rx="1"/>
+                            </g>
+                            <!-- Hanger 2 (celana kuning) -->
+                            <g id="cloth2" transform="translate(140, 97)">
+                                <path d="M0 0 L0 6" stroke="#cbd5e1" stroke-width="1.5" fill="none"/>
+                                <!-- waist -->
+                                <rect x="-10" y="6" width="20" height="5" fill="#fbbf24" rx="2"/>
+                                <!-- kaki celana -->
+                                <rect x="-10" y="10" width="9" height="24" fill="url(#pantsYellow)" rx="2"/>
+                                <rect x="1" y="10" width="9" height="24" fill="url(#pantsYellow)" rx="2"/>
+                                <!-- stripe -->
+                                <line x1="-5" y1="12" x2="-5" y2="33" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                                <line x1="5" y1="12" x2="5" y2="33" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                            </g>
+                            <!-- Hanger 3 (baju biru) -->
+                            <g id="cloth3" transform="translate(190, 97)">
+                                <path d="M0 0 L-9 8 L9 8" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+                                <rect x="-13" y="8" width="26" height="24" fill="url(#shirtBlue)" rx="3"/>
+                                <rect x="-20" y="10" width="9" height="13" fill="url(#shirtBlue)" rx="3"/>
+                                <rect x="11" y="10" width="9" height="13" fill="url(#shirtBlue)" rx="3"/>
+                                <path d="M-4 8 Q0 13 4 8" fill="#93c5fd" opacity="0.6"/>
+                            </g>
+                        </g>
+
+                        <!-- ── ROOF sliding panel (controlled via JS) ── -->
+                        <g id="roofPanel" transform="translate(0, -80)">
+                            <!-- Roof body -->
+                            <rect x="30" y="80" width="220" height="22" fill="url(#roofGrad)" rx="4"/>
+                            <!-- Roof ridges -->
+                            <line x1="60" y1="84" x2="60" y2="98" stroke="#64748b" stroke-width="1.5" opacity="0.5"/>
+                            <line x1="100" y1="84" x2="100" y2="98" stroke="#64748b" stroke-width="1.5" opacity="0.5"/>
+                            <line x1="140" y1="84" x2="140" y2="98" stroke="#64748b" stroke-width="1.5" opacity="0.5"/>
+                            <line x1="180" y1="84" x2="180" y2="98" stroke="#64748b" stroke-width="1.5" opacity="0.5"/>
+                            <line x1="220" y1="84" x2="220" y2="98" stroke="#64748b" stroke-width="1.5" opacity="0.5"/>
+                            <!-- Roof edge -->
+                            <rect x="28" y="100" width="224" height="4" fill="#1e293b" rx="2"/>
+                        </g>
+
+                        <!-- ── CLOUD (animated in/out) ── -->
+                        <g id="cloudGroup" transform="translate(320, 30)">
+                            <!-- Main cloud body -->
+                            <ellipse cx="0" cy="20" rx="36" ry="18" fill="#94a3b8"/>
+                            <ellipse cx="-22" cy="26" rx="22" ry="14" fill="#94a3b8"/>
+                            <ellipse cx="22" cy="26" rx="22" ry="14" fill="#94a3b8"/>
+                            <!-- Cloud highlight -->
+                            <ellipse cx="-5" cy="13" rx="18" ry="10" fill="#cbd5e1" opacity="0.6"/>
+                            <!-- Dark base for rain cloud -->
+                            <ellipse cx="0" cy="30" rx="34" ry="10" fill="#64748b" opacity="0.7"/>
+                        </g>
+
+                        <!-- ── RAINDROPS (hidden by default) ── -->
+                        <g id="rainGroup" opacity="0">
+                            <!-- Drop column 1 -->
+                            <line x1="190" y1="68" x2="186" y2="80" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+                                <animate attributeName="y1" values="60;80;60" dur="0.8s" repeatCount="indefinite"/>
+                                <animate attributeName="y2" values="72;92;72" dur="0.8s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" values="0.8;0;0.8" dur="0.8s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="205" y1="62" x2="201" y2="74" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+                                <animate attributeName="y1" values="55;75;55" dur="0.8s" begin="0.2s" repeatCount="indefinite"/>
+                                <animate attributeName="y2" values="67;87;67" dur="0.8s" begin="0.2s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" values="0.8;0;0.8" dur="0.8s" begin="0.2s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="220" y1="65" x2="216" y2="77" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+                                <animate attributeName="y1" values="58;78;58" dur="0.8s" begin="0.4s" repeatCount="indefinite"/>
+                                <animate attributeName="y2" values="70;90;70" dur="0.8s" begin="0.4s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" values="0.8;0;0.8" dur="0.8s" begin="0.4s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="175" y1="68" x2="171" y2="80" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round">
+                                <animate attributeName="y1" values="62;82;62" dur="0.8s" begin="0.3s" repeatCount="indefinite"/>
+                                <animate attributeName="y2" values="74;94;74" dur="0.8s" begin="0.3s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" values="0.7;0;0.7" dur="0.8s" begin="0.3s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="235" y1="62" x2="231" y2="74" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round">
+                                <animate attributeName="y1" values="55;75;55" dur="0.8s" begin="0.1s" repeatCount="indefinite"/>
+                                <animate attributeName="y2" values="67;87;67" dur="0.8s" begin="0.1s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" values="0.6;0;0.6" dur="0.8s" begin="0.1s" repeatCount="indefinite"/>
+                            </line>
+                        </g>
+
+                        <!-- ── SUN ── -->
+                        <g id="sunGroup" transform="translate(240, 35)">
+                            <!-- Rays -->
+                            <g opacity="0.7">
+                                <line x1="0" y1="-22" x2="0" y2="-16" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="0" y1="16" x2="0" y2="22" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="-22" y1="0" x2="-16" y2="0" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="16" y1="0" x2="22" y2="0" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="-15" y1="-15" x2="-11" y2="-11" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="11" y1="11" x2="15" y2="15" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="15" y1="-15" x2="11" y2="-11" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="-11" y1="11" x2="-15" y2="15" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                            <!-- Sun circle -->
+                            <circle cx="0" cy="0" r="12" fill="#fbbf24"/>
+                            <circle cx="0" cy="0" r="9" fill="#fde68a"/>
+                            <animateTransform attributeName="transform" type="rotate" from="0 240 35" to="360 240 35" dur="12s" repeatCount="indefinite"/>
+                        </g>
+
+                        <!-- Status label -->
+                        <g id="statusLabel">
+                            <rect x="80" y="155" width="120" height="14" fill="black" fill-opacity="0.25" rx="7"/>
+                            <text id="sceneStatusText" x="140" y="165" text-anchor="middle" fill="white" font-size="8" font-family="sans-serif" font-weight="bold" opacity="0.9">☀ CERAH — ATAP TERBUKA</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Sensor pills -->
+                <div class="grid grid-cols-3 gap-2 mt-3">
+                    <div class="bg-white/10 rounded-xl p-2.5 text-center">
+                        <i class="fas fa-cloud-rain text-blue-300 text-sm mb-1"></i>
+                        <p class="text-white/50 text-[9px]">Hujan</p>
+                        <p class="text-white font-bold text-xs" id="heroHujan">---</p>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2.5 text-center">
+                        <i class="fas fa-sun text-amber-300 text-sm mb-1"></i>
+                        <p class="text-white/50 text-[9px]">Cahaya</p>
+                        <p class="text-white font-bold text-xs" id="heroLDR">---</p>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2.5 text-center">
+                        <i class="fas fa-droplet text-emerald-300 text-sm mb-1"></i>
+                        <p class="text-white/50 text-[9px]">Lembab</p>
+                        <p class="text-white font-bold text-xs" id="heroHum">---</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════ STATS ═══════════════════════════════ -->
+<section class="py-10 bg-blue-600 px-4">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-white text-center">
+        <div class="reveal">
+            <p class="text-3xl font-extrabold counter-num" data-target="2">0</p>
+            <p class="text-blue-200 text-xs mt-1 font-medium">Tahun Riset</p>
+        </div>
+        <div class="reveal reveal-delay-1">
+            <p class="text-3xl font-extrabold counter-num" data-target="5">0<span class="text-lg">+</span></p>
+            <p class="text-blue-200 text-xs mt-1 font-medium">Prototipe</p>
+        </div>
+        <div class="reveal reveal-delay-2">
+            <p class="text-3xl font-extrabold counter-num" data-target="98">0<span class="text-sm">%</span></p>
+            <p class="text-blue-200 text-xs mt-1 font-medium">Uptime Sensor</p>
+        </div>
+        <div class="reveal reveal-delay-3">
+            <p class="text-3xl font-extrabold counter-num" data-target="500">0<span class="text-lg">ms</span></p>
+            <p class="text-blue-200 text-xs mt-1 font-medium">Respons Waktu</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════ FITUR ═══════════════════════════════ -->
+<section id="fitur" class="py-24 px-4 bg-white dark:bg-slate-950 t">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="inline-block bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border border-blue-100 dark:border-blue-900">Keunggulan</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Mengapa <span class="grad-text">SmartJemuran?</span></h2>
+            <div class="w-16 h-1.5 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Card 1 -->
+            <div class="feat-card reveal bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-slate-900 p-8 rounded-3xl border border-blue-100 dark:border-blue-900">
+                <div class="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-500/30">
+                    <i class="fas fa-cloud-rain text-xl"></i>
+                </div>
+                <h3 class="font-extrabold text-xl mb-3 text-slate-900 dark:text-white">Anti-Hujan</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Atap menutup otomatis dalam 0,5 detik saat sensor mendeteksi tetesan air pertama.</p>
+                <div class="mt-6 flex items-center gap-2 text-blue-600 dark:text-blue-400 text-xs font-bold">
+                    <i class="fas fa-bolt"></i> Respons <500ms
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="feat-card reveal reveal-delay-1 bg-gradient-to-br from-amber-50 to-orange-100 dark:from-amber-950 dark:to-slate-900 p-8 rounded-3xl border border-amber-100 dark:border-amber-900">
+                <div class="w-14 h-14 bg-amber-500 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-amber-500/30">
+                    <i class="fas fa-sun text-xl"></i>
+                </div>
+                <h3 class="font-extrabold text-xl mb-3 text-slate-900 dark:text-white">Sensor Cahaya</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Terbuka saat terik matahari, tertutup saat malam tiba. Hemat energi maksimal.</p>
+                <div class="mt-6 flex items-center gap-2 text-amber-600 dark:text-amber-400 text-xs font-bold">
+                    <i class="fas fa-leaf"></i> Hemat Energi
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="feat-card reveal reveal-delay-2 bg-gradient-to-br from-emerald-50 to-teal-100 dark:from-emerald-950 dark:to-slate-900 p-8 rounded-3xl border border-emerald-100 dark:border-emerald-900">
+                <div class="w-14 h-14 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30">
+                    <i class="fas fa-microchip text-xl"></i>
+                </div>
+                <h3 class="font-extrabold text-xl mb-3 text-slate-900 dark:text-white">Monitoring IoT</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Pantau kondisi jemuran dari mana saja melalui web dengan data real-time.</p>
+                <div class="mt-6 flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                    <i class="fas fa-wifi"></i> Realtime Data
+                </div>
+            </div>
+        </div>
+
+        <!-- Extra features row -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="reveal reveal-delay-1 bg-slate-50 dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 text-center t">
+                <i class="fas fa-temperature-half text-violet-500 text-xl mb-3"></i>
+                <p class="font-bold text-sm dark:text-white">Suhu & Kelembaban</p>
+                <p class="text-xs text-slate-400 mt-1">DHT11 sensor</p>
+            </div>
+            <div class="reveal reveal-delay-2 bg-slate-50 dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 text-center t">
+                <i class="fas fa-shield-halved text-blue-500 text-xl mb-3"></i>
+                <p class="font-bold text-sm dark:text-white">Perlindungan 24/7</p>
+                <p class="text-xs text-slate-400 mt-1">Non-stop monitoring</p>
+            </div>
+            <div class="reveal reveal-delay-3 bg-slate-50 dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 text-center t">
+                <i class="fas fa-mobile-screen text-emerald-500 text-xl mb-3"></i>
+                <p class="font-bold text-sm dark:text-white">Mobile Friendly</p>
+                <p class="text-xs text-slate-400 mt-1">Akses via HP</p>
+            </div>
+            <div class="reveal reveal-delay-4 bg-slate-50 dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 text-center t">
+                <i class="fas fa-plug text-amber-500 text-xl mb-3"></i>
+                <p class="font-bold text-sm dark:text-white">Low Power</p>
+                <p class="text-xs text-slate-400 mt-1">Hemat daya</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════ CARA KERJA ═══════════════════════════════ -->
+<section id="cara-kerja" class="py-24 px-4 bg-slate-50 dark:bg-slate-900 t">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="inline-block bg-violet-50 dark:bg-violet-950 text-violet-600 dark:text-violet-400 text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border border-violet-100 dark:border-violet-900">Sistem</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Cara Kerja Sistem</h2>
+            <div class="w-16 h-1.5 bg-violet-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <!-- Steps -->
+            <div class="space-y-6">
+                <div class="reveal flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-extrabold shadow-lg shadow-blue-500/30">1</div>
+                    <div>
+                        <h4 class="font-bold dark:text-white">Sensor Membaca Data</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Sensor hujan, LDR cahaya, dan DHT11 terus-menerus membaca kondisi lingkungan setiap 500ms.</p>
+                    </div>
+                </div>
+                <div class="reveal reveal-delay-1 flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-2xl bg-violet-600 text-white flex items-center justify-center font-extrabold shadow-lg shadow-violet-500/30">2</div>
+                    <div>
+                        <h4 class="font-bold dark:text-white">ESP32 Memproses</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Mikrokontroler ESP32 menganalisis data dan memutuskan apakah atap harus dibuka atau ditutup.</p>
+                    </div>
+                </div>
+                <div class="reveal reveal-delay-2 flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold shadow-lg shadow-emerald-500/30">3</div>
+                    <div>
+                        <h4 class="font-bold dark:text-white">Servo Motor Bergerak</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Motor servo menggerakkan mekanisme atap secara otomatis berdasarkan perintah dari ESP32.</p>
+                    </div>
+                </div>
+                <div class="reveal reveal-delay-3 flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-extrabold shadow-lg shadow-amber-500/30">4</div>
+                    <div>
+                        <h4 class="font-bold dark:text-white">Data ke Blynk Cloud</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Semua data dikirim ke Blynk IoT sehingga dapat dipantau dari mana saja melalui web atau aplikasi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated roof visual -->
+            <div class="reveal reveal-delay-2 bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 shadow-xl t">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-6">Demo Animasi Atap</p>
+
+                <!-- The visual -->
+                <div class="relative mx-auto" style="width:200px; height:180px" id="demoRoofWrap">
+                    <!-- House body -->
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-24 bg-slate-100 dark:bg-slate-700 rounded-xl border border-slate-200 dark:border-slate-600 overflow-hidden t">
+                        <!-- Clothes -->
+                        <div class="absolute inset-x-0 bottom-4 flex justify-center gap-2 items-end">
+                            <div class="w-4 h-5 bg-rose-400 rounded-sm"></div>
+                            <div class="w-4 h-7 bg-blue-400 rounded-sm"></div>
+                            <div class="w-4 h-5 bg-yellow-400 rounded-sm"></div>
+                        </div>
+                        <!-- Rope -->
+                        <div class="absolute bottom-9 left-4 right-4 h-px bg-slate-400/40"></div>
+                    </div>
+
+                    <!-- Roof sliding panel -->
+                    <div class="demo-roof-slide absolute left-1/2 -translate-x-1/2 w-44 bg-slate-600 dark:bg-slate-500 rounded-t-2xl t"
+                         style="height:52px; top:0; transition: top 0.7s cubic-bezier(0.34,1.3,0.64,1);">
+                        <div class="h-full flex items-center justify-center gap-1">
+                            <div class="w-6 h-1 bg-slate-400 rounded-full opacity-60"></div>
+                            <div class="w-6 h-1 bg-slate-400 rounded-full opacity-60"></div>
+                            <div class="w-6 h-1 bg-slate-400 rounded-full opacity-60"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rain drops (shows when closed) -->
+                    <div class="demo-rain absolute top-2 inset-x-0 flex justify-around opacity-0 transition-opacity duration-500">
+                        <div class="flex flex-col gap-1 items-center">
+                            <i class="fas fa-droplet text-blue-400 text-xs animate-bounce" style="animation-delay:0s"></i>
+                        </div>
+                        <div class="flex flex-col gap-1 items-center">
+                            <i class="fas fa-droplet text-blue-400 text-xs animate-bounce" style="animation-delay:0.2s"></i>
+                        </div>
+                        <div class="flex flex-col gap-1 items-center">
+                            <i class="fas fa-droplet text-blue-400 text-xs animate-bounce" style="animation-delay:0.4s"></i>
+                        </div>
+                    </div>
+
+                    <!-- Sun (shows when open) -->
+                    <div class="demo-sun absolute top-0 right-0 opacity-0 transition-opacity duration-500">
+                        <i class="fas fa-sun text-amber-400 text-2xl animate-spin" style="animation-duration:8s"></i>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex gap-2 mt-8 justify-center">
+                    <button onclick="demoRoof('open')" class="flex-1 py-3 bg-emerald-500 text-white rounded-2xl text-xs font-bold shadow-lg shadow-emerald-500/20 hover:bg-emerald-600 transition active:scale-95">
+                        <i class="fas fa-arrow-up mr-1"></i> Buka Atap
+                    </button>
+                    <button onclick="demoRoof('close')" class="flex-1 py-3 bg-slate-700 text-white rounded-2xl text-xs font-bold shadow-lg hover:bg-slate-800 transition active:scale-95">
+                        <i class="fas fa-arrow-down mr-1"></i> Tutup Atap
+                    </button>
+                </div>
+                <p class="text-center text-[10px] text-slate-400 mt-3">Klik untuk demo animasi atap</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════ DASHBOARD ═══════════════════════════════ -->
+<section id="dashboard" class="py-24 bg-white dark:bg-slate-950 px-4 t">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 reveal">
+            <span class="inline-block bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border border-emerald-100 dark:border-emerald-900">Live Panel</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Pusat Kendali</h2>
+        </div>
+
+        <div class="reveal bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 md:p-12 shadow-2xl border border-slate-100 dark:border-slate-800 t">
+
+            <!-- Token input -->
+            <div class="flex flex-col sm:flex-row gap-3 mb-10">
+                <div class="relative flex-1">
+                    <i class="fas fa-key absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="password" id="authToken" placeholder="Masukkan Token Blynk Anda..."
+                        class="w-full pl-10 pr-4 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm outline-none focus:ring-2 focus:ring-blue-500 dark:text-white t placeholder-slate-400">
+                </div>
+                <button onclick="saveToken()" class="bg-blue-600 text-white px-8 py-3.5 rounded-2xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/20 active:scale-95">
+                    <i class="fas fa-plug mr-2"></i>Connect
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                <!-- Mode switch -->
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Mode Operasi</p>
+                        <div class="flex p-1.5 bg-slate-100 dark:bg-slate-800 rounded-2xl t">
+                            <button id="btnAuto" onclick="setMode('auto')" class="flex-1 py-3 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-lg transition-all">
+                                <i class="fas fa-robot mr-1"></i> OTOMATIS
+                            </button>
+                            <button id="btnManual" onclick="setMode('manual')" class="flex-1 py-3 rounded-xl text-xs font-bold text-slate-400 transition-all">
+                                MANUAL
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="manualControls" class="space-y-3 opacity-20 pointer-events-none transition-all duration-500">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Kontrol Manual</p>
+                        <button onclick="controlServo(10)" class="w-full py-4 bg-emerald-500 text-white rounded-2xl font-bold shadow-lg shadow-emerald-500/20 hover:bg-emerald-600 transition active:scale-95">
+                            <i class="fas fa-arrow-up mr-2"></i>BUKA ATAP
+                        </button>
+                        <button onclick="controlServo(90)" class="w-full py-4 bg-rose-500 text-white rounded-2xl font-bold shadow-lg shadow-rose-500/20 hover:bg-rose-600 transition active:scale-95">
+                            <i class="fas fa-arrow-down mr-2"></i>TUTUP ATAP
+                        </button>
+                    </div>
+
+                    <!-- Connection indicator -->
+                    <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-4 t border border-slate-100 dark:border-slate-700">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="connDot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Koneksi</span>
+                        </div>
+                        <p id="connStatus" class="text-sm font-bold text-slate-400 dark:text-slate-500">Belum terhubung</p>
+                    </div>
+                </div>
+
+                <!-- Sensor readings + status -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Sensor cards -->
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Data Sensor</p>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="sensor-card sensor-hujan bg-blue-50 dark:bg-blue-950/50 p-5 rounded-2xl text-center border border-blue-100 dark:border-blue-900 t">
+                                <i class="fas fa-cloud-rain text-blue-500 text-lg mb-2"></i>
+                                <p class="text-[10px] font-bold text-blue-500 uppercase tracking-wide">Hujan</p>
+                                <h3 id="valHujan" class="text-2xl font-black dark:text-white mt-1">---</h3>
+                            </div>
+                            <div class="sensor-card sensor-ldr bg-amber-50 dark:bg-amber-950/50 p-5 rounded-2xl text-center border border-amber-100 dark:border-amber-900 t">
+                                <i class="fas fa-sun text-amber-500 text-lg mb-2"></i>
+                                <p class="text-[10px] font-bold text-amber-500 uppercase tracking-wide">Cahaya</p>
+                                <h3 id="valLDR" class="text-2xl font-black dark:text-white mt-1">---</h3>
+                            </div>
+                            <div class="sensor-card sensor-lembab bg-emerald-50 dark:bg-emerald-950/50 p-5 rounded-2xl text-center border border-emerald-100 dark:border-emerald-900 t">
+                                <i class="fas fa-droplet text-emerald-500 text-lg mb-2"></i>
+                                <p class="text-[10px] font-bold text-emerald-500 uppercase tracking-wide">Lembab</p>
+                                <h3 id="valHum" class="text-2xl font-black dark:text-white mt-1">---%</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status display -->
+                    <div class="bg-slate-50 dark:bg-slate-950 rounded-3xl p-8 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 t relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-[0.02] bg-[radial-gradient(circle_at_center,#000_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+                        <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-2">Live Status Atap</p>
+                        <h2 id="statusJemuran" class="text-4xl font-black text-slate-300 dark:text-slate-800 t">OFFLINE</h2>
+                        <p id="statusSub" class="text-xs text-slate-400 mt-2"></p>
+                    </div>
+
+                    <!-- Last updated -->
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fas fa-clock mr-1"></i> Update terakhir: <span id="lastUpdate">--:--:--</span></span>
+                        <button onclick="refreshData()" class="hover:text-blue-500 transition has-tooltip">
+                            <span class="tooltip">Refresh sekarang</span>
+                            <i class="fas fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════ RIWAYAT ═══════════════════════════════ -->
+<section id="riwayat" class="py-20 bg-slate-50 dark:bg-slate-900 px-4 t">
+    <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+            <div>
+                <span class="inline-block bg-violet-50 dark:bg-violet-950 text-violet-600 dark:text-violet-400 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-violet-100 dark:border-violet-900 mb-2">Log Sensor</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Riwayat Kondisi Jemuran</h2>
+                <p class="text-sm text-slate-400 mt-1">Tersimpan otomatis setiap kali data masuk dari Blynk</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="filterHistory('all')" id="fAll" class="hist-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition">Semua</button>
+                <button onclick="filterHistory('hujan')" id="fHujan" class="hist-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">🌧 Hujan</button>
+                <button onclick="filterHistory('cerah')" id="fCerah" class="hist-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">☀ Cerah</button>
+                <button onclick="clearHistory()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 transition hover:bg-rose-200">🗑 Hapus</button>
+            </div>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" id="histSummary">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-100 dark:border-slate-700 t">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Total Log</p>
+                <p class="text-2xl font-black text-slate-800 dark:text-white" id="sumTotal">0</p>
+            </div>
+            <div class="bg-blue-50 dark:bg-blue-950/50 rounded-2xl p-4 border border-blue-100 dark:border-blue-900 t">
+                <p class="text-[10px] font-bold text-blue-500 uppercase tracking-wide mb-1">Kejadian Hujan</p>
+                <p class="text-2xl font-black text-blue-600 dark:text-blue-400" id="sumHujan">0</p>
+            </div>
+            <div class="bg-amber-50 dark:bg-amber-950/50 rounded-2xl p-4 border border-amber-100 dark:border-amber-900 t">
+                <p class="text-[10px] font-bold text-amber-500 uppercase tracking-wide mb-1">Rata-rata Cahaya</p>
+                <p class="text-2xl font-black text-amber-600 dark:text-amber-400" id="sumLDR">—</p>
+            </div>
+            <div class="bg-emerald-50 dark:bg-emerald-950/50 rounded-2xl p-4 border border-emerald-100 dark:border-emerald-900 t">
+                <p class="text-[10px] font-bold text-emerald-500 uppercase tracking-wide mb-1">Rata-rata Lembab</p>
+                <p class="text-2xl font-black text-emerald-600 dark:text-emerald-400" id="sumHum">—</p>
+            </div>
+        </div>
+
+        <!-- History list -->
+        <div class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 overflow-hidden t shadow-sm">
+            <!-- Table header -->
+            <div class="grid grid-cols-4 gap-2 px-6 py-3 bg-slate-50 dark:bg-slate-900 border-b border-slate-100 dark:border-slate-700 t">
+                <div class="text-[10px] font-bold text-blue-400 uppercase tracking-widest text-center">Hujan</div>
+                <div class="text-[10px] font-bold text-amber-400 uppercase tracking-widest text-center">Cahaya</div>
+                <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest text-center">Lembab</div>
+                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center">Status Atap</div>
+            </div>
+
+            <!-- Rows container -->
+            <div id="historyList" class="divide-y divide-slate-50 dark:divide-slate-700/50 max-h-80 overflow-y-auto">
+                <!-- Empty state -->
+                <div id="histEmpty" class="flex flex-col items-center justify-center py-16 text-slate-300 dark:text-slate-700">
+                    <i class="fas fa-clock-rotate-left text-4xl mb-4"></i>
+                    <p class="font-bold text-sm">Belum ada riwayat</p>
+                    <p class="text-xs mt-1">Hubungkan Blynk untuk mulai merekam data</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart mini -->
+        <div class="mt-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 p-6 t shadow-sm">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Grafik Kelembaban & Cahaya (10 data terakhir)</p>
+            <div class="relative" style="height:120px">
+                <canvas id="histChart"></canvas>
+                <div id="chartEmpty" class="absolute inset-0 flex items-center justify-center text-slate-300 dark:text-slate-700 text-xs font-bold">
+                    Data belum tersedia
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="bg-slate-950 text-white py-16 px-4">
+    <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between gap-8 mb-10">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center">
+                        <i class="fas fa-tshirt text-white text-sm"></i>
+                    </div>
+                    <span class="font-bold">SmartJemuran</span>
+                </div>
+                <p class="text-slate-400 text-sm max-w-xs leading-relaxed">Proyek IoT jemuran otomatis berbasis sensor untuk SMK Negeri 2 Yogyakarta.</p>
+            </div>
+            <div class="flex gap-16">
+                <div>
+                    <p class="font-bold text-sm mb-4 text-slate-300">Navigasi</p>
+                    <div class="flex flex-col gap-2 text-sm text-slate-500">
+                        <a href="#beranda" class="hover:text-white transition">Beranda</a>
+                        <a href="#fitur" class="hover:text-white transition">Fitur</a>
+                        <a href="#cara-kerja" class="hover:text-white transition">Cara Kerja</a>
+                        <a href="#dashboard" class="hover:text-white transition">Monitoring</a>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-bold text-sm mb-4 text-slate-300">Teknologi</p>
+                    <div class="flex flex-col gap-2 text-sm text-slate-500">
+                        <span>ESP32</span>
+                        <span>Blynk IoT</span>
+                        <span>DHT11</span>
+                        <span>Servo Motor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="font-bold text-slate-300">SMK NEGERI 2 YOGYAKARTA</p>
+            <p class="text-slate-500 text-xs italic">Cerdas, Inovatif, dan Berkarakter Teknologi</p>
+        </div>
+        <div class="border-t border-slate-800 mt-6 pt-5 flex justify-center">
+            <p class="text-slate-600 text-xs italic">Since 2026 &mdash; Kelompok 12 &nbsp;&middot;&nbsp; XI SIJA 1</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ═══════════════════════════════ SCRIPTS ═══════════════════════════════ -->
+<script>
+    /* ── Theme ── */
+    function toggleTheme() {
+        const html = document.documentElement;
+        const icons = [document.getElementById('themeIcon'), document.getElementById('themeIconMobile')];
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            icons.forEach(i => i && i.classList.replace('fa-sun', 'fa-moon'));
+        } else {
+            html.classList.add('dark');
+            icons.forEach(i => i && i.classList.replace('fa-moon', 'fa-sun'));
+        }
+    }
+
+    /* ── Mobile menu ── */
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('mobileOverlay');
+        const icon = document.getElementById('hamburgerIcon');
+        const isOpen = menu.classList.toggle('open');
+        overlay.classList.toggle('hidden', !isOpen);
+        icon.className = isOpen ? 'fas fa-times text-sm' : 'fas fa-bars text-sm';
+    }
+
+    /* ── Scroll progress bar ── */
+    window.addEventListener('scroll', () => {
+        const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    /* ── Scroll reveal ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ── Counter animation ── */
+    function animateCounter(el, target, suffix = '') {
+        let current = 0;
+        const step = target / 40;
+        const timer = setInterval(() => {
+            current = Math.min(current + step, target);
+            const inner = el.innerHTML;
+            const suffixHtml = inner.match(/<span.*?<\/span>/)?.[0] || '';
+            el.innerHTML = Math.floor(current) + suffixHtml;
+            if (current >= target) clearInterval(timer);
+        }, 30);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                const el = e.target;
+                const target = parseInt(el.dataset.target);
+                animateCounter(el, target);
+                counterObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+    /* ── Demo roof ── */
+    function demoRoof(state) {
+        const roofPanel = document.querySelector('.demo-roof-slide');
+        const rain = document.querySelector('.demo-rain');
+        const sun = document.querySelector('.demo-sun');
+        if (state === 'open') {
+            roofPanel.style.top = '-60px';
+            rain.style.opacity = '0';
+            sun.style.opacity = '1';
+        } else {
+            roofPanel.style.top = '0';
+            rain.style.opacity = '1';
+            sun.style.opacity = '0';
+        }
+    }
+
+    /* ── SVG Scene Animation (cloud → rain → roof close → clear → roof open) ── */
+    (function sceneLoop() {
+        const cloud   = document.getElementById('cloudGroup');
+        const rain    = document.getElementById('rainGroup');
+        const roof    = document.getElementById('roofPanel');
+        const sun     = document.getElementById('sunGroup');
+        const lbl     = document.getElementById('sceneStatusText');
+        const clothes = document.getElementById('clothesGroup');
+        if (!cloud) return;
+
+        [cloud, roof, sun].forEach(el => {
+            el.style.transition = 'transform 1.2s cubic-bezier(0.4,0,0.2,1)';
+        });
+        rain.style.transition    = 'opacity 0.5s ease';
+        clothes.style.transition = 'opacity 0.6s ease';
+
+        const setTX = (el, x, y=0) => el.style.transform = `translate(${x}px,${y}px)`;
+        const setOp = (el, v)       => el.style.opacity   = v;
+
+        setTX(cloud, 0);
+        setTX(roof, 0, -80);
+        setOp(rain, 0); setOp(sun, 1); setOp(clothes, 1);
+        if (lbl) lbl.textContent = '☀ CERAH — ATAP TERBUKA';
+
+        function sunny() {
+            setTX(cloud, 0); setTX(roof, 0, -80);
+            setOp(rain, 0); setOp(sun, 1); setOp(clothes, 1);
+            if (lbl) lbl.textContent = '☀ CERAH — ATAP TERBUKA';
+            setTimeout(cloudIn, 3500);
+        }
+        function cloudIn() {
+            setTX(cloud, -200); setOp(sun, 0.15);
+            if (lbl) lbl.textContent = '🌧 AWAN DATANG...';
+            setTimeout(startRain, 1400);
+        }
+        function startRain() {
+            setOp(rain, 1); setOp(clothes, 0.5);
+            if (lbl) lbl.textContent = '⛈ HUJAN — MENUTUP ATAP';
+            setTimeout(() => { setTX(roof, 0, 0); setOp(clothes, 0.3); }, 700);
+            setTimeout(cloudOut, 4200);
+        }
+        function cloudOut() {
+            setTX(cloud, -600); setOp(rain, 0);
+            if (lbl) lbl.textContent = '🌤 CERAH KEMBALI...';
+            setTimeout(() => {
+                setTX(roof, 0, -80); setOp(sun, 1); setOp(clothes, 1);
+                if (lbl) lbl.textContent = '☀ CERAH — ATAP TERBUKA';
+                setTimeout(() => {
+                    cloud.style.transition = 'none';
+                    setTX(cloud, 0);
+                    setTimeout(() => {
+                        cloud.style.transition = 'transform 1.2s cubic-bezier(0.4,0,0.2,1)';
+                        setTimeout(sunny, 800);
+                    }, 80);
+                }, 2500);
+            }, 1400);
+        }
+        sunny();
+    })();
+
+    /* ── Mode switch ── */
+    let isManual = false;
+    function setMode(mode) {
+        const bAuto = document.getElementById('btnAuto');
+        const bMan = document.getElementById('btnManual');
+        const controls = document.getElementById('manualControls');
+        if (mode === 'manual') {
+            isManual = true;
+            bMan.className = 'flex-1 py-3 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-lg transition-all';
+            bAuto.className = 'flex-1 py-3 rounded-xl text-xs font-bold text-slate-400 transition-all';
+            controls.style.opacity = '1';
+            controls.style.pointerEvents = 'auto';
+        } else {
+            isManual = false;
+            bAuto.className = 'flex-1 py-3 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-lg transition-all';
+            bMan.className = 'flex-1 py-3 rounded-xl text-xs font-bold text-slate-400 transition-all';
+            controls.style.opacity = '0.2';
+            controls.style.pointerEvents = 'none';
+        }
+    }
+
+    /* ── Blynk token ── */
+    let blynkToken = '';
+    let fetchInterval = null;
+
+    function saveToken() {
+        blynkToken = document.getElementById('authToken').value.trim();
+        if (!blynkToken) return;
+        const dot = document.getElementById('connDot');
+        const stat = document.getElementById('connStatus');
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 dot-live';
+        stat.textContent = 'Terhubung';
+        stat.className = 'text-sm font-bold text-emerald-500';
+        fetchData();
+        if (fetchInterval) clearInterval(fetchInterval);
+        fetchInterval = setInterval(fetchData, 2000);
+    }
+
+    function updateLastTime() {
+        const now = new Date();
+        document.getElementById('lastUpdate').textContent =
+            now.toLocaleTimeString('id-ID');
+    }
+
+    function refreshData() {
+        if (blynkToken) fetchData();
+    }
+
+    async function fetchData() {
+        if (!blynkToken) return;
+        const base = `https://blynk.cloud/external/api/get?token=${blynkToken}`;
+        try {
+            const [r1, r2, r3, r4] = await Promise.all([
+                fetch(`${base}&v0`).then(r => r.json()),
+                fetch(`${base}&v1`).then(r => r.json()),
+                fetch(`${base}&v2`).then(r => r.json()),
+                fetch(`${base}&v3`).then(r => r.json()),
+            ]);
+            const hj = r1, ldr = r2, hum = r3, servo = r4;
+            const hujanEl  = document.getElementById('valHujan');
+            const ldrEl    = document.getElementById('valLDR');
+            const humEl    = document.getElementById('valHum');
+            const statusEl = document.getElementById('statusJemuran');
+            const statusSub = document.getElementById('statusSub');
+            const heroH    = document.getElementById('heroHujan');
+            const heroL    = document.getElementById('heroLDR');
+            const heroHu   = document.getElementById('heroHum');
+
+            hujanEl.textContent = hj ?? '---';
+            ldrEl.textContent   = ldr ?? '---';
+            humEl.textContent   = (hum != null ? hum + '%' : '---%');
+            if (heroH) heroH.textContent = hj ?? '---';
+            if (heroL) heroL.textContent = ldr ?? '---';
+            if (heroHu) heroHu.textContent = hum != null ? hum + '%' : '---';
+
+            const isRaining = parseInt(hj) > 500;
+            const atapTutup = parseInt(servo) >= 80;
+            if (atapTutup) {
+                statusEl.textContent = '⛈ ATAP TERTUTUP';
+                statusEl.className = 'text-4xl font-black text-rose-500 t';
+                statusSub.textContent = isRaining ? 'Hujan terdeteksi, pakaian aman.' : 'Mode manual aktif.';
+            } else {
+                statusEl.textContent = '☀ ATAP TERBUKA';
+                statusEl.className = 'text-4xl font-black text-emerald-500 t';
+                statusSub.textContent = 'Cerah, pakaian sedang dijemur.';
+            }
+            updateLastTime();
+            pushHistory(hj, ldr, hum, servo);
+        } catch (err) {
+            console.error('Gagal fetch data:', err);
+            document.getElementById('statusJemuran').textContent = 'ERROR';
+            document.getElementById('statusJemuran').className = 'text-4xl font-black text-slate-400 t';
+            document.getElementById('connStatus').textContent = 'Gagal terhubung';
+            document.getElementById('connStatus').className = 'text-sm font-bold text-rose-500';
+            const dot = document.getElementById('connDot');
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400';
+        }
+    }
+
+    /* ══════════════════════════════════
+       RIWAYAT / HISTORY SYSTEM
+    ══════════════════════════════════ */
+    let history = JSON.parse(localStorage.getItem('smartjemuran_history') || '[]');
+    let currentFilter = 'all';
+    let histChart = null;
+
+    function saveHistory() {
+        localStorage.setItem('smartjemuran_history', JSON.stringify(history.slice(-100)));
+    }
+
+    function pushHistory(hj, ldr, hum, servo) {
+        const now = new Date();
+        const isRain = parseInt(hj) > 500;
+        const isGelap = parseInt(ldr) < 300;
+        const atapTutup = parseInt(servo) >= 80;
+
+        // Only log if something changed or every ~30s
+        const last = history[history.length - 1];
+        if (last) {
+            const sameState = last.hujan === isRain && last.gelap === isGelap &&
+                              Math.abs(last.humRaw - parseInt(hum)) < 3;
+            const tooSoon = (now - new Date(last.ts)) < 20000;
+            if (sameState && tooSoon) return;
+        }
+
+        history.push({
+            ts: now.toISOString(),
+            hujan: isRain,
+            gelap: isGelap,
+            humRaw: parseInt(hum) || 0,
+            ldrRaw: parseInt(ldr) || 0,
+            hjRaw:  parseInt(hj)  || 0,
+            atap:   atapTutup
+        });
+        saveHistory();
+        renderHistory();
+        updateSummary();
+        updateChart();
+    }
+
+    function getLabel(entry) {
+        if (entry.hujan) return { icon: '🌧', text: 'Hujan', cls: 'bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-300' };
+        if (entry.gelap) return { icon: '🌙', text: 'Gelap/Malam', cls: 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300' };
+        return { icon: '☀', text: 'Cerah/Panas', cls: 'bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-300' };
+    }
+
+    function humLabel(v) {
+        if (v >= 80) return '💧 Sangat Lembab';
+        if (v >= 60) return '🌫 Lembab';
+        if (v >= 40) return '👌 Normal';
+        return '🔥 Kering';
+    }
+
+    function formatTime_unused(isoStr) {
+        const d = new Date(isoStr);
+        return d.toLocaleDateString('id-ID', { day:'2-digit', month:'short' }) +
+               ' ' + d.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+    }
+
+    function renderHistory() {
+        const list = document.getElementById('historyList');
+        const empty = document.getElementById('histEmpty');
+        const filtered = currentFilter === 'all'   ? history :
+                         currentFilter === 'hujan'  ? history.filter(e => e.hujan) :
+                                                      history.filter(e => !e.hujan);
+        const sorted = [...filtered].reverse();
+
+        if (sorted.length === 0) {
+            empty.style.display = 'flex';
+            // Remove all rows except empty
+            [...list.children].forEach(c => { if (c.id !== 'histEmpty') c.remove(); });
+            return;
+        }
+        empty.style.display = 'none';
+        [...list.children].forEach(c => { if (c.id !== 'histEmpty') c.remove(); });
+
+        sorted.slice(0, 50).forEach((entry, i) => {
+            const lbl = getLabel(entry);
+            const atapText = entry.atap ? '🔒 Tertutup' : '🔓 Terbuka';
+            const atapCls  = entry.atap ? 'text-rose-500' : 'text-emerald-500';
+            const row = document.createElement('div');
+            row.className = 'grid grid-cols-4 gap-2 px-6 py-3.5 items-center hover:bg-slate-50 dark:hover:bg-slate-700/30 transition text-sm';
+            row.style.animation = `slideUp 0.3s ease ${i * 0.03}s both`;
+            row.innerHTML = `
+                <div class="text-center">
+                    <span class="inline-block px-2 py-0.5 rounded-lg text-[10px] font-bold ${entry.hujan ? 'bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-300' : 'bg-slate-100 dark:bg-slate-700 text-slate-400'}">
+                        ${entry.hujan ? '🌧 Ya' : '✗ Tidak'}
+                    </span>
+                </div>
+                <div class="text-center">
+                    <span class="inline-block px-2 py-0.5 rounded-lg text-[10px] font-bold ${entry.gelap ? 'bg-slate-100 dark:bg-slate-700 text-slate-500' : 'bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-300'}">
+                        ${entry.gelap ? '🌙 Gelap' : '☀ Terang'}
+                    </span>
+                </div>
+                <div class="text-center">
+                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${entry.humRaw}%</span>
+                    <p class="text-[9px] text-slate-400 mt-0.5">${humLabel(entry.humRaw)}</p>
+                </div>
+                <div class="text-center">
+                    <span class="text-xs font-bold ${atapCls}">${atapText}</span>
+                </div>
+            `;
+            list.appendChild(row);
+        });
+    }
+
+    function updateSummary() {
+        document.getElementById('sumTotal').textContent = history.length;
+        document.getElementById('sumHujan').textContent = history.filter(e => e.hujan).length;
+        const avgLDR = history.length
+            ? Math.round(history.reduce((s, e) => s + e.ldrRaw, 0) / history.length)
+            : null;
+        const avgHum = history.length
+            ? Math.round(history.reduce((s, e) => s + e.humRaw, 0) / history.length)
+            : null;
+        document.getElementById('sumLDR').textContent = avgLDR !== null ? avgLDR : '—';
+        document.getElementById('sumHum').textContent = avgHum !== null ? avgHum + '%' : '—';
+    }
+
+    function updateChart() {
+        const chartEl = document.getElementById('histChart');
+        const chartEmpty = document.getElementById('chartEmpty');
+        const last10 = history.slice(-10);
+        if (last10.length < 2) {
+            chartEmpty.style.display = 'flex';
+            return;
+        }
+        chartEmpty.style.display = 'none';
+
+        const labels = last10.map(e => {
+            const d = new Date(e.ts);
+            return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        });
+        const humData = last10.map(e => e.humRaw);
+        const ldrData = last10.map(e => Math.min(e.ldrRaw, 100)); // normalize for display
+
+        if (histChart) { histChart.destroy(); }
+
+        const isDark = document.documentElement.classList.contains('dark');
+        const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+        const textColor = isDark ? '#94a3b8' : '#94a3b8';
+
+        histChart = new Chart(chartEl, {
+            type: 'line',
+            data: {
+                labels,
+                datasets: [
+                    {
+                        label: 'Kelembaban (%)',
+                        data: humData,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16,185,129,0.1)',
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#10b981',
+                        tension: 0.4,
+                        fill: true,
+                    },
+                    {
+                        label: 'Cahaya (LDR)',
+                        data: ldrData,
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245,158,11,0.08)',
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#f59e0b',
+                        tension: 0.4,
+                        fill: false,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: {
+                        labels: { color: textColor, font: { size: 10, family: 'Plus Jakarta Sans' }, boxWidth: 10 }
+                    },
+                    tooltip: { bodyFont: { size: 11 }, titleFont: { size: 10 } }
+                },
+                scales: {
+                    x: { ticks: { color: textColor, font: { size: 9 } }, grid: { color: gridColor } },
+                    y: { ticks: { color: textColor, font: { size: 9 } }, grid: { color: gridColor }, min: 0, max: 100 }
+                }
+            }
+        });
+    }
+
+    function filterHistory(type) {
+        currentFilter = type;
+        document.querySelectorAll('.hist-filter-btn').forEach(b => {
+            b.className = 'hist-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition';
+        });
+        const active = document.getElementById(type === 'all' ? 'fAll' : type === 'hujan' ? 'fHujan' : 'fCerah');
+        if (active) active.className = 'hist-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition';
+        renderHistory();
+    }
+
+    function clearHistory() {
+        if (!confirm('Hapus semua riwayat?')) return;
+        history = [];
+        saveHistory();
+        renderHistory();
+        updateSummary();
+        if (histChart) { histChart.destroy(); histChart = null; }
+        document.getElementById('chartEmpty').style.display = 'flex';
+    }
+
+    // Load chart.js
+    const chartScript = document.createElement('script');
+    chartScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    chartScript.onload = () => { renderHistory(); updateSummary(); updateChart(); };
+    document.head.appendChild(chartScript);
+
+    async function controlServo(val) {
+        if (!blynkToken) return alert('Masukkan token Blynk terlebih dahulu!');
+        await fetch(`https://blynk.cloud/external/api/update?token=${blynkToken}&v3=${val}`);
+        fetchData();
+    }
+</script>
+</body>
+</html>
